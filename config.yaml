@@ -1,0 +1,38 @@
+slack:
+  # =========================================================
+  # 【方法1】Incoming Webhook URL（テキスト + 画像URLのみ対応）
+  #   取得方法:
+  #     1. https://api.slack.com/apps にアクセス
+  #     2. "Create New App" → "From scratch"
+  #     3. 左メニュー "Incoming Webhooks" → 有効化
+  #     4. "Add New Webhook to Workspace" でURLを取得
+  # =========================================================
+  webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+
+  # =========================================================
+  # 【方法2】Bot Token（ローカル画像ファイルも送れる）
+  #   取得方法:
+  #     1. https://api.slack.com/apps でアプリを作成
+  #     2. 左メニュー "OAuth & Permissions"
+  #     3. Bot Token Scopes に以下を追加:
+  #        - chat:write
+  #        - files:write
+  #     4. "Install to Workspace" でトークンを取得
+  #   ※ webhook_url を設定している場合はこちらは無視されます
+  # =========================================================
+  # bot_token: "xoxb-YOUR-BOT-TOKEN"
+  # channel: "#general"   # チャンネル名またはチャンネルID
+
+schedule:
+  time: "09:00"          # 送信時刻（HH:MM 24時間形式）
+  timezone: "Asia/Tokyo" # タイムゾーン
+
+message:
+  # 送信するテキスト（複数行OK）
+  text: |
+    おはようございます！
+    今日もよろしくお願いします :wave:
+
+  # 画像（どちらか一方を設定、不要なら空白のまま）
+  image_path: ""  # ローカルファイル例: "/home/user/image.png"（bot_token必要）
+  image_url:  ""  # 画像URL例: "https://example.com/image.png"
